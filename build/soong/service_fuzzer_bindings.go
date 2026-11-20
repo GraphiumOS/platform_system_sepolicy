@@ -579,5 +579,8 @@ var (
 		"wifi_mainline_supplicant":               []string{"mainline_supplicant_service_fuzzer"},
 		"window":                                 EXCEPTION_NO_FUZZER,
 		"*":                                      EXCEPTION_NO_FUZZER,
+
+		"scenario":								  EXCEPTION_NO_FUZZER,
+
 	}
 )

@@ -11,3 +11,9 @@ bluetooth_domain(priv_app)
 create_pty(priv_app)
 
 priv_app_domain(priv_app)
+
+
+
+
+allow priv_app scenario_service:service_manager find;
+allow system_app scenario_service:service_manager find;
