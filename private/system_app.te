@@ -224,3 +224,6 @@ allow system_app vendor_boot_ota_file:file { r_file_perms };
 # allow system_app to read system_dlkm_file for /system_dlkm/etc/NOTICE.xml.gz
 allow system_app system_dlkm_file:dir search;
 allow system_app system_dlkm_file:file { getattr open read };
+
+# Automation feature
+allow system_app automation_service:service_manager find;

@@ -261,6 +261,7 @@ var (
 		"audio":                                                                EXCEPTION_NO_FUZZER,
 		"auth":                                                                 EXCEPTION_NO_FUZZER,
 		"autofill":                                                             EXCEPTION_NO_FUZZER,
+		"automation":                                                           EXCEPTION_NO_FUZZER,
 		"background_install_control":                                           EXCEPTION_NO_FUZZER,
 		"backup":                                                               EXCEPTION_NO_FUZZER,
 		"batteryproperties":                                                    EXCEPTION_NO_FUZZER,
