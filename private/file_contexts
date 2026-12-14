@@ -194,6 +194,7 @@ define(`ODM_DLKM', `/odm_dlkm$1 $2
 /dev/snd(/.*)?		u:object_r:audio_device:s0
 /dev/socket(/.*)?	u:object_r:socket_device:s0
 /dev/socket/adbd	u:object_r:adbd_socket:s0
+/dev/socket/termd	u:object_r:termd_socket:s0
 /dev/socket/aconfigd_mainline	u:object_r:aconfigd_mainline_socket:s0
 /dev/socket/aconfigd_system	u:object_r:aconfigd_socket:s0
 /dev/socket/audioserver(/.*)?	u:object_r:audioserver_socket:s0
@@ -447,6 +448,7 @@ define(`ODM_DLKM', `/odm_dlkm$1 $2
 /system/etc/avf/vm_profiles\.json  u:object_r:vm_profiles_file:s0
 /system/usr/share/zoneinfo(/.*)? u:object_r:system_zoneinfo_file:s0
 /system/bin/adbd                 u:object_r:adbd_exec:s0
+/system_ext/bin/termd          u:object_r:termd_exec:s0
 /system/bin/vold_prepare_subdirs u:object_r:vold_prepare_subdirs_exec:s0
 /system/bin/stats                u:object_r:stats_exec:s0
 /system/bin/statsd               u:object_r:statsd_exec:s0

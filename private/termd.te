@@ -1,0 +1,36 @@
+### termd: GraphiumOS terminal daemon
+###
+### Runs as the shell uid, started by init only while persist.graphium.termd.enabled=1
+### (switched by Gterminal after the user confirmed their screen lock). It runs
+### /system/bin/sh on a pty for Gterminal; that shell runs in the `shell` domain,
+### i.e. the same access as `adb shell`.
+type termd, domain, coredomain;
+type termd_exec, system_file_type, exec_type, file_type;
+type termd_socket, file_type, coredomain_socket, mlstrustedobject;
+system_internal_prop(termd_prop)
+
+typeattribute termd mlstrustedsubject;
+
+init_daemon_domain(termd)
+get_prop(termd, termd_prop)
+
+# The shell it starts runs as the shell domain. Only termd may do this besides
+# adbd (see the neverallow in domain.te).
+domain_auto_trans(termd, shell_exec, shell)
+allow termd shell:process { signal sigkill };
+# Like adbd: don't run the shell in AT_SECURE mode, which would strip TMPDIR
+# (mksh needs it for heredocs) from the environment.
+allow termd shell:process noatsecure;
+# The shell inherits the pty (and the open /system/bin/sh) from termd.
+allow shell termd:fd use;
+
+# Listening socket created by init, one connection per session.
+allow termd self:unix_stream_socket { create_stream_socket_perms };
+allow termd termd_socket:sock_file { read write getattr };
+
+# Allocate ptys.
+allow termd ptmx_device:chr_file rw_file_perms;
+allow termd devpts:chr_file { rw_file_perms setattr getattr ioctl };
+allow termd devpts:dir search;
+
+allow termd self:process { fork setpgid sigchld };

@@ -1467,6 +1467,7 @@ neverallow {
   -adbd
   -init
   -runas
+  -termd
   -zygote
 } shell:process { transition dyntransition };
 

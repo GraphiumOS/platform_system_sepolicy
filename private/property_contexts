@@ -58,6 +58,7 @@ persist.adb.tradeinmode u:object_r:adbd_tradeinmode_prop:s0
 persist.adb.test_tradeinmode u:object_r:adbd_tradeinmode_prop:s0
 persist.adb.wifi.       u:object_r:adbd_prop:s0
 persist.adb.tls_server.enable  u:object_r:system_adbd_prop:s0
+persist.graphium.termd.enabled u:object_r:termd_prop:s0 exact bool
 persist.adb.local_connect_timeout_ms u:object_r:adb_timeout_prop:s0
 persist.adb.watchdog.timeout_secs    u:object_r:adbd_watchdog_timeout_prop:s0 exact int
 

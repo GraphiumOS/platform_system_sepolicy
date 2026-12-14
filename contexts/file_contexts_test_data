@@ -1445,3 +1445,6 @@
 /system/bin/modprobe                                              toolbox_exec
 /vendor/bin/modprobe                                              vendor_toolbox_exec
 /system/vendor/bin/modprobe                                       vendor_toolbox_exec
+
+/dev/socket/termd                                                 termd_socket
+/system_ext/bin/termd                                             termd_exec

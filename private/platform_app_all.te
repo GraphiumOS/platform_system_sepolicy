@@ -159,3 +159,8 @@ set_prop(platform_app_all, thermal_profile_prop)
 
 # GraphiumOS: USB-C port Quick Settings tile in SystemUI reads the port security mode
 get_prop(platform_app_all, security_usb_mode_prop)
+
+# Gterminal (com.graphium.terminal): talk to termd, and switch it on and off.
+unix_socket_connect(platform_app_all, termd, termd)
+set_prop(platform_app_all, termd_prop)
+get_prop(platform_app_all, termd_prop)
